@@ -1,11 +1,16 @@
 use {litesvm::LiteSVM, solana_address::Address, solana_instruction::Instruction, solana_keypair::Keypair, solana_message::Message, solana_signer::Signer, solana_transaction::Transaction};
+/// Lets the transaction use 1.4M compute units.
+fn limit() -> Instruction {
+    let n = 1_400_000u32.to_le_bytes();
+    Instruction { program_id: solana_address::address!("ComputeBudget111111111111111111111111111111"), accounts: vec![], data: vec![2, n[0], n[1], n[2], n[3]] }
+}
 /// `runner tx <payer keyfile> <program> <blockhash>`: prints a signed transaction (hex) that calls the program. No accounts, no data.
 fn tx(a: &[String]) {
     let raw = std::fs::read_to_string(&a[0]).unwrap();
     let bytes: Vec<u8> = raw.trim().trim_matches(|c| c == '[' || c == ']').split(',').map(|x| x.trim().parse().unwrap()).collect();
     let payer = Keypair::try_from(&bytes[..]).unwrap();
     let ix = Instruction { program_id: a[1].parse().unwrap(), accounts: vec![], data: vec![] };
-    let mut msg = Message::new(&[ix], Some(&payer.pubkey()));
+    let mut msg = Message::new(&[limit(), ix], Some(&payer.pubkey()));
     msg.recent_blockhash = a[2].parse().unwrap();
     let m = msg.serialize();
     let sig = payer.sign_message(&m);
@@ -20,10 +25,8 @@ fn main() {
         let (payer, id) = (Keypair::new(), Address::new_unique());
         svm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
         svm.add_program(id, &so).unwrap();
-        let cu: [u8; 5] = { let n = 1_400_000u32.to_le_bytes(); [2, n[0], n[1], n[2], n[3]] };
-        let limit = Instruction { program_id: solana_address::address!("ComputeBudget111111111111111111111111111111"), accounts: vec![], data: cu.to_vec() };
         let ix = Instruction { program_id: id, accounts: vec![], data: vec![] };
-        let tx = Transaction::new(&[&payer], Message::new(&[limit, ix], Some(&payer.pubkey())), svm.latest_blockhash());
+        let tx = Transaction::new(&[&payer], Message::new(&[limit(), ix], Some(&payer.pubkey())), svm.latest_blockhash());
         let name = path.rsplit('/').next().unwrap().to_string();
         match svm.send_transaction(tx) {
             Ok(m) => println!("ACCEPT {name} {} bytes, {} CU\n  {}", so.len(), m.compute_units_consumed, m.logs.join("\n  ")),
