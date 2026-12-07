@@ -6,7 +6,8 @@ Every call checks the whole thing on chain and fails if any step is wrong. No ac
 
 | | |
 |---|---|
-| Program | `PROGRAM_ID` |
+| Program | [`5LjGrzfzd7KDpnWUU2nSzJCN5mmjETu7C7APxEoGvPdF`](https://solscan.io/account/5LjGrzfzd7KDpnWUU2nSzJCN5mmjETu7C7APxEoGvPdF), upgrade authority removed |
+| First run | [`37v4Jw77...`](https://solscan.io/tx/37v4Jw77ieuX12fMczjNcneXQgfKJUzQPc3iTyMHxvw9pu3SYrRtp7vob9HLRUXzf1P3mG3CMbDo37YViAEkLVjA) |
 | Size | 7,224 bytes |
 | Cost per run | 146,489 compute units |
 | Build | lean-svm `dd12ad9`, `--certify` |
