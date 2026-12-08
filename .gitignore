@@ -1,3 +1,4 @@
 target/
 *.json
 .lake/
+!lake-manifest.json
