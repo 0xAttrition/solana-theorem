@@ -42,14 +42,13 @@ Both tournaments are a small tournament with each vertex replaced by a block. Th
 
 ## Build
 
-Put `Attrition.lean` in a lean-svm checkout, add it to `lakefile.toml` as a `lean_lib`, then:
+A Lake package that pins lean-svm at `dd12ad9`:
 
 ```bash
-lake build Attrition
+lake build
 lake exe lean-svm build Attrition Attrition.entrypoint -o attrition.so --certify
+lake exe lean-svm build FiveWay FiveWay.entrypoint -o fiveway.so --certify
 ```
-
-`FiveWay.lean` builds the same way, with `FiveWay.entrypoint`.
 
 Run it locally in LiteSVM:
 

@@ -1,0 +1,14 @@
+name = "solana-theorem"
+version = "0.1.0"
+defaultTargets = ["Attrition", "FiveWay"]
+
+[[require]]
+name = "lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm"
+rev = "dd12ad91a158407d5725fa945b1571e6c21cc9cb"
+
+[[lean_lib]]
+name = "Attrition"
+
+[[lean_lib]]
+name = "FiveWay"
